@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tamani3901 Official Site</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-sub: #1e293b;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --border: #334155;
+      --tag-web-bg: rgba(56, 189, 248, 0.15);
+      --tag-web-text: #7dd3fc;
+      --tag-scratch-bg: rgba(251, 146, 60, 0.15);
+      --tag-scratch-text: #fdba74;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --bg-sub: #e2e8f0;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --border: #cbd5e1;
+      --tag-web-bg: #e0f2fe;
+      --tag-web-text: #0369a1;
+      --tag-scratch-bg: #ffedd5;
+      --tag-scratch-text: #c2410c;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s, color 0.25s;
+      min-height: 100vh;
+    }
+
+    /* ヘッダー */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background-color: rgba(15, 23, 42, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.light header {
+      background-color: rgba(241, 245, 249, 0.85);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* メインコンテナ */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    /* ヒーロー・自己紹介セクション */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 28px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .hero h1 .accent {
+      color: var(--accent);
+    }
+
+    .profile-text {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      white-space: pre-line;
+    }
+
+    .hobby-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hobby-badge {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .sns-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .sns-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .sns-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .sns-youtube {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .sns-x {
+      background: #000000;
+      color: #ffffff;
+      border: 1px solid #334155;
+    }
+
+    .sns-note {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      opacity: 0.85;
+    }
+
+    /* セクションタイトル＆フィルター */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    body.light .filter-btn.active,
+    body.light .filter-btn:hover {
+      color: #ffffff;
+    }
+
+    /* 作品グリッド */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+      box-shadow: var(--shadow);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background-color: var(--card-hover);
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .tag-web {
+      background: var(--tag-web-bg);
+      color: var(--tag-web-text);
+    }
+
+    .tag-scratch {
+      background: var(--tag-scratch-bg);
+      color: var(--tag-scratch-text);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn-open {
+      flex: 1;
+      text-align: center;
+      background: var(--accent);
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 9px 12px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    body.light .btn-open {
+      color: #ffffff;
+    }
+
+    .btn-open:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-detail {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .btn-detail:hover {
+      border-color: var(--accent);
+    }
+
+    /* モーダル（詳細表示） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal h3 {
+      font-size: 1.3rem;
+    }
+
+    .modal p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      white-space: pre-line;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* フッター */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">tamani<span>3901</span> Official</a>
+      <button class="theme-btn" id="themeToggle" type="button">☀️ ライトモード</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 自己紹介 -->
+    <section class="hero">
+      <div>
+        <h1>Welcome to <span class="accent">tamani3901</span>'s Lab</h1>
+      </div>
+      <p class="profile-text">こんにちは
+趣味でプログラミング、電子工作、撮影をしてる中学生です！</p>
+      <div class="hobby-badges">
+        <span class="hobby-badge">💻 プログラミング</span>
+        <span class="hobby-badge">⚡ 電子工作</span>
+        <span class="hobby-badge">📷 撮影</span>
+      </div>
+      <div class="sns-links">
+        <a class="sns-btn sns-youtube" href="https://youtube.com/channel/UCaXl8_bEU_3sRePnvZIqo7g?si=l-k8f2Glxltv5xZr" target="_blank" rel="noopener noreferrer">
+          <span>▶ 公式YouTube <span class="sns-note">不定期で気が向いたら投稿してます</span></span>
+        </a>
+        <a class="sns-btn sns-x" href="https://x.com/tomata_05u?s=11" target="_blank" rel="noopener noreferrer">
+          <span>𝕏 公式X <span class="sns-note">たまにツイートします</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 作品一覧 -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">作ったもの・ゲーム</h2>
+        <div class="filter-group" id="filterGroup">
+          <button class="filter-btn active" data-filter="all" type="button">すべて (8)</button>
+          <button class="filter-btn" data-filter="web" type="button">Webアプリ・ゲーム</button>
+          <button class="filter-btn" data-filter="scratch" type="button">Scratch</button>
+        </div>
+      </div>
+
+      <div class="grid" id="worksGrid"></div>
+    </section>
+  </main>
+
+  <!-- 詳細モーダル -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div id="modalTag"></div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <div class="modal-actions">
+        <button class="btn-detail" id="modalClose" type="button">閉じる</button>
+        <a class="btn-open" id="modalLink" href="#" target="_blank" rel="noopener noreferrer" style="flex:0 0 auto; padding: 9px 18px;">サイトを開く ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 tamani3901</p>
+  </footer>
+
+  <script>
+    // 作品データ（ここを編集・追加するだけでカードが増えます）
+    const works = [
+      {
+        title: "画像データエンコーダー",
+        category: "web",
+        tagLabel: "Webツール",
+        url: "https://tamani3901.github.io/STENO-CORE/",
+        shortDesc: "画像にデータを入れて復元できるサイト",
+        detailDesc: "画像にデータを入れて復元できるサイトです。\nステガノグラフィのように画像の中へデータを埋め込み、後から取り出して復元することができます。"
+      },
+      {
+        title: "3DドットCAD",
+        category: "web",
+        tagLabel: "Webツール",
+        url: "https://tamani3901.github.io/3DdotCAD/",
+        shortDesc: "ドットを塗って3Dにできるサイト",
+        detailDesc: "ドットを塗って3Dにできるサイトです。\n平面にドット絵を描く感覚で、立体的な3Dモデルを作ることができます。"
+      },
+      {
+        title: "HTMLブロックエディター",
+        category: "web",
+        tagLabel: "Webツール",
+        url: "https://tamani3901.github.io/HTMLEditor/",
+        shortDesc: "ブロックでHTMLが組めるサイト",
+        detailDesc: "ブロックでHTMLが組めるサイトです。\nビジュアルブロックを組み合わせながら、直感的にWebページを作れます。"
+      },
+      {
+        title: "レジシュミレーター",
+        category: "web",
+        tagLabel: "Webゲーム",
+        url: "https://tamani3901.github.io/Cash-Register-Simulator/",
+        shortDesc: "WEBで本格的なレジごっこができるサイト",
+        detailDesc: "WEBで本格的なレジごっこができるサイトです。\nバーコードジェネレーターと組み合わせて使うこともできます。"
+      },
+      {
+        title: "バーコードジェネレーター",
+        category: "web",
+        tagLabel: "Webツール",
+        url: "https://tamani3901.github.io/Barcode-Generator/",
+        shortDesc: "レジシュミレーター用のバーコード、商品データを生成するサイト",
+        detailDesc: "レジシュミレーター用のバーコード、商品データを生成するサイトです。\nオリジナルの商品データやバーコードをまとめて作れます。"
+      },
+      {
+        title: "元素&化学式マスターラボ",
+        category: "web",
+        tagLabel: "Webゲーム",
+        url: "https://tamani3901.github.io/Element-Game/",
+        shortDesc: "元素、化学式を解説やゲームで学べるサイト",
+        detailDesc: "元素、化学式を解説やゲームで学べるサイトです。\n理科の元素記号や化学式を楽しく復習できます。"
+      },
+      {
+        title: "スクラッチ動画プレイヤーver5.5",
+        category: "scratch",
+        tagLabel: "Scratch",
+        url: "https://scratch.mit.edu/projects/1395692067",
+        shortDesc: "スクラッチで動作する動画プレイヤー",
+        detailDesc: "スクラッチで動作する動画プレイヤーです。\nScratchのプロジェクト上で動画を再生できるように作っています。"
+      },
+      {
+        title: "スクラッチ都道府県、県庁所在地ゲーム",
+        category: "scratch",
+        tagLabel: "Scratch",
+        url: "https://scratch.mit.edu/projects/1178882705",
+        shortDesc: "都道府県、県庁所在地を答えるゲーム",
+        detailDesc: "都道府県、県庁所在地を答えるゲームです。\n日本の都道府県と県庁所在地をクイズ形式で覚えられます。"
+      }
+    ];
+
+    const grid = document.getElementById("worksGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTag = document.getElementById("modalTag");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalLink = document.getElementById("modalLink");
+    const modalClose = document.getElementById("modalClose");
+    const themeToggle = document.getElementById("themeToggle");
+
+    function renderWorks(filter = "all") {
+      grid.innerHTML = "";
+      const filtered = filter === "all" ? works : works.filter(w => w.category === filter);
+
+      filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const tagClass = item.category === "scratch" ? "tag tag-scratch" : "tag tag-web";
+
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="${tagClass}">${item.tagLabel}</span>
+            </div>
+            <h3>${item.title}</h3>
+            <p>${item.shortDesc}</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-open" href="${item.url}" target="_blank" rel="noopener noreferrer">開く ↗</a>
+            <button class="btn-detail" type="button">説明</button>
+          </div>
+        `;
+
+        card.querySelector(".btn-detail").addEventListener("click", () => {
+          modalTag.innerHTML = `<span class="${tagClass}">${item.tagLabel}</span>`;
+          modalTitle.textContent = item.title;
+          modalDesc.textContent = item.detailDesc;
+          modalLink.href = item.url;
+          modalBackdrop.classList.add("open");
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    // フィルター切り替え
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderWorks(btn.dataset.filter);
+      });
+    });
+
+    // モーダル閉じる
+    modalClose.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    // テーマ切り替え
+    themeToggle.addEventListener("click", () => {
+      const isLight = document.body.classList.toggle("light");
+      themeToggle.textContent = isLight ? "🌙 ダークモード" : "☀️ ライトモード";
+    });
+
+    renderWorks();
+  </script>
+</body>
+</html>
